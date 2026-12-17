@@ -159,7 +159,6 @@
       const dataPath = "https://cdn.emulatorjs.org/stable/data/";
       let selectedFile = null;
       let started = false;
-      let romObjectUrl = null;
 
       romInput.addEventListener("change", () => {
         selectedFile = romInput.files && romInput.files[0] ? romInput.files[0] : null;
@@ -195,10 +194,9 @@
             throw new Error("El encabezado no parece corresponder a una ROM válida de Nintendo 64.");
           }
 
-          romObjectUrl = URL.createObjectURL(selectedFile);
           window.EJS_player = "#game";
           window.EJS_core = "n64";
-          window.EJS_gameUrl = romObjectUrl;
+          window.EJS_gameUrl = selectedFile;
           window.EJS_pathtodata = dataPath;
           window.EJS_language = "es-419";
           window.EJS_gameName = "Ocarina of Time";
@@ -224,7 +222,7 @@
             startButton.disabled = false;
           };
           loader.onload = () => {
-            status.textContent = "Motor cargado. Si aparece el menú inicial, pulsa Play. La ROM permanece en tu navegador.";
+            status.textContent = "EmulatorJS terminó de cargar. Espera a que aparezca la pantalla de Ocarina of Time; la primera carga puede tardar.";
           };
           document.body.appendChild(loader);
         } catch (error) {
